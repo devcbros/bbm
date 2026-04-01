@@ -1,0 +1,22 @@
+{
+    "name": "Angular with Azure DevOps Repo",
+    "image": "mcr.microsoft.com/devcontainers/python:3-bullseye",
+    "features": {
+        "ghcr.io/devcontainers/features/node:1": {
+            "version": "10"
+        },
+        "ghcr.io/devcontainers/features/git:1": {}
+    },
+    "postCreateCommand": "git clone https://gianguodala@dev.azure.com/gianguodala/pbsuite_bbmanager/_git/pbsuite_bbmanager /workspaces/bbmanager",
+    "onCreateCommand": "git config --global credential.helper '!f() { echo \"username=anything\"; echo \"password=${AZURE_DEVOPS_PAT}\"; }; f'",
+    "customizations": {
+        "vscode": {
+            "settings": {
+                "editor.wordWrap": "on"
+            },
+            "extensions": [
+                "angular.ng-template"
+            ]
+        }
+    }
+}
